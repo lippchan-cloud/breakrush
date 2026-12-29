@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+sound-source/
+dist/
+.local/
+previews/qr.png
+previews/*.jpg
+!previews/roster.jpg
+!previews/hit.jpg
+!previews/moon.jpg
+!previews/super.jpg
+!previews/game-844.jpg

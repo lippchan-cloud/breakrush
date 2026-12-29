@@ -1,0 +1,12 @@
+{
+  "name": "breakrush",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.js",
+    "start": "python3 -m http.server 4179 --directory public --bind 127.0.0.1",
+    "build:mac": "bash desktop/macos/build.sh"
+  },
+  "version": "1.0.0"
+}

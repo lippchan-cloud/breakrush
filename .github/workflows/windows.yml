@@ -1,0 +1,47 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'desktop/windows/**'
+      - 'desktop/icons/**'
+      - 'build.js'
+      - '.github/workflows/windows.yml'
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Game tests
+        run: node --test
+      - name: Prepare NSIS and WebView2
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE) { throw "NSIS unavailable" }
+          }
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe")) {
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile "$env:RUNNER_TEMP\wv2.exe"
+            if ((Get-AuthenticodeSignature "$env:RUNNER_TEMP\wv2.exe").Status -ne 'Valid') { throw 'Runtime signature invalid' }
+            Start-Process "$env:RUNNER_TEMP\wv2.exe" -ArgumentList '/silent /install' -Wait
+          }
+      - name: Compile and package
+        run: ./desktop/windows/build.ps1
+      - name: Install, launch training and uninstall
+        run: ./desktop/windows/check.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BreakRush-Windows
+          path: dist/BreakRush-Windows-x64-Setup.exe
+          if-no-files-found: error

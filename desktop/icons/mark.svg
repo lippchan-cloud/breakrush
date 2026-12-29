@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <linearGradient id="base" x2="1" y2="1">
+   <stop stop-color="#322838"/><stop offset=".54" stop-color="#171423"/><stop offset="1" stop-color="#08091b"/>
+  </linearGradient>
+  <linearGradient id="fire" x1=".7" y1="0" x2=".3" y2="1">
+   <stop stop-color="#ffdd62"/><stop offset=".46" stop-color="#ff8224"/><stop offset="1" stop-color="#f12328"/>
+  </linearGradient>
+  <clipPath id="tile"><rect x="55" y="55" width="914" height="914" rx="204"/></clipPath>
+ </defs>
+ <rect x="55" y="55" width="914" height="914" rx="204" fill="url(#base)"/>
+ <g clip-path="url(#tile)">
+  <path fill="#931e29" d="M0 766L700-84H438L0 431Z"/>
+  <path fill="#ff5922" d="M-70 720L490 30H383L0 519Z"/>
+  <path fill="#144991" d="M423 1087L1003 388V856L758 1078Z"/>
+  <path fill="#21b4ff" d="M599 1061L1042 470L993 725Z"/>
+  <path fill="#fff5df" d="M523 173H850L601 416H853L204 898L423 553H186Z"/>
+  <path fill="url(#fire)" d="M530 194H807L553 438H789L204 898L480 507H252Z"/>
+  <path fill="#040514" d="M106 637L501 468L420 556Z"/>
+ </g>
+</svg>
