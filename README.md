@@ -39,3 +39,5 @@
 - 自动化浏览器检查需要 Playwright 和 Chrome。运行 `node tests/browser.mjs` 测试离线版。静态站检查脚本支持追加网址，默认指向本机 4179 端口。
 
 游戏采用原生 JavaScript 与 Canvas 2D，固定每秒 60 次模拟。角色立绘和关节动画分开制作。音效使用 Web Audio，配乐使用 Sound 生成。Ma Shan Zheng 和 Anton 的许可保留在 public/assets 及离线版内。
+
+[打击反馈参数与复测方法](docs/impact.md) · [Windows 构建与安装验证](https://github.com/lippchan-cloud/breakrush/actions/workflows/windows.yml)

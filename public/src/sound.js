@@ -11,9 +11,16 @@ export function unlock(){
   const AudioCtx=window.AudioContext||window.webkitAudioContext
   if(!AudioCtx)return
   ctx=new AudioCtx({latencyHint:'interactive'})
-  master=ctx.createDynamicsCompressor();master.threshold.value=-14;master.ratio.value=6;master.connect(ctx.destination)
+  // 在音效和配乐叠加后留出峰值余量。轻击保留瞬态，重击峰值平滑收束。
+  const output=ctx.createWaveShaper()
+  output.curve=Float32Array.from({length:4097},(_,i)=>{
+   const x=i/2048-1
+   return Math.abs(x)<.63?x:Math.sign(x)*(.63+.29*Math.tanh((Math.abs(x)-.63)/.29))
+  })
+  output.connect(ctx.destination)
+  master=ctx.createDynamicsCompressor();master.threshold.value=-14;master.ratio.value=6;master.connect(output)
   pan=ctx.createStereoPanner();pan.connect(master)
-  duck=ctx.createGain();duck.connect(ctx.destination)
+  duck=ctx.createGain();duck.connect(output)
   ctx.createMediaElementSource(music).connect(duck)
   noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
   let n=noise.getChannelData(0)
