@@ -1,6 +1,6 @@
 # 裂空对决 · Break Rush
 
-[下载安装包和离线版](https://github.com/lippchan-cloud/breakrush/releases/latest) · [美术记录](docs/art.md)
+**[在线试玩](https://lippchan-cloud.github.io/breakrush/)** · [下载安装包和离线版](https://github.com/lippchan-cloud/breakrush/releases/latest) · [美术记录](docs/art.md)
 
 一款原创的横版街机格斗游戏。32 名斗士，3 座擂台，支持人机、同屏双人和带演示的训练场。游戏数据在本机计算，进入对局后无需联网。
 
